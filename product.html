@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ベーシック クルーネック Tシャツ | SAMPLE STORE (テスト用ダミーサイト)</title>
+<style>
+  :root{
+    --bg:#fafafa;
+    --card:#ffffff;
+    --border:#e5e5e8;
+    --text:#18181b;
+    --text-sub:#6b6b73;
+    --accent:#2563eb;
+    --accent-dark:#1d4ed8;
+    --success:#16a34a;
+    --danger:#dc2626;
+    --warn:#b45309;
+    --radius:10px;
+    --shadow:0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* -------- Test-mode banner -------- */
+  .test-banner{background:#111827;color:#fbbf24;text-align:center;font-size:13px;padding:6px 12px;letter-spacing:.02em;}
+
+  /* -------- Header -------- */
+  header.site-header{
+    background:var(--card);border-bottom:1px solid var(--border);
+    position:sticky;top:0;z-index:20;
+  }
+  .header-inner{
+    max-width:1120px;margin:0 auto;padding:14px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .logo{font-weight:800;font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;}
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);}
+  .header-actions{display:flex;align-items:center;gap:8px;}
+  .icon-btn{
+    position:relative;border:1px solid var(--border);background:var(--card);
+    width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    transition:background .15s;
+  }
+  .icon-btn:hover{background:#f3f3f5;}
+  .badge{
+    position:absolute;top:-4px;right:-4px;background:var(--accent);color:#fff;
+    font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;padding:0 4px;
+  }
+
+  /* -------- Layout -------- */
+  main{max-width:1120px;margin:0 auto;padding:28px 20px 80px;}
+  .breadcrumb{font-size:12px;color:var(--text-sub);margin-bottom:16px;}
+
+  .product{display:grid;grid-template-columns:1fr 1fr;gap:44px;}
+  @media (max-width:840px){ .product{grid-template-columns:1fr;gap:24px;} }
+
+  /* -------- Gallery -------- */
+  .gallery-main{
+    aspect-ratio:1/1;border-radius:var(--radius);border:1px solid var(--border);
+    background:linear-gradient(135deg,#eef1ff 0%,#e6f7f0 100%);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  }
+  .sample-badge{
+    position:absolute;top:12px;left:12px;background:rgba(17,24,39,.72);color:#fff;
+    font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:20px;z-index:2;
+  }
+  .gallery-img-wrap{width:58%;height:58%;display:flex;align-items:center;justify-content:center;}
+  .gallery-img-wrap svg{width:100%;height:100%;}
+  .gallery-thumbs{display:flex;gap:10px;margin-top:10px;}
+  .thumb{
+    width:64px;height:64px;border-radius:8px;border:1px solid var(--border);cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    background:#f4f5f8;padding:4px;
+  }
+  .thumb-icon{width:24px;height:24px;color:#8b90a3;}
+  .thumb-icon svg{width:100%;height:100%;}
+  .thumb-label{font-size:9.5px;color:var(--text-sub);font-weight:600;}
+  .thumb.active{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:-2px;}
+  .thumb.active .thumb-icon{color:var(--accent);}
+  .thumb.active .thumb-label{color:var(--accent-dark);}
+
+  /* -------- Product Info -------- */
+  .product-title{font-size:24px;font-weight:800;margin:0 0 6px;}
+  .rating{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-sub);margin-bottom:14px;}
+  .stars{color:#f59e0b;letter-spacing:1px;}
+  .price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:16px;}
+  .price{font-size:28px;font-weight:800;}
+  .price-note{font-size:12px;color:var(--text-sub);}
+  .stock-badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--success);
+    background:#ecfdf3;border:1px solid #b8ecca;padding:3px 10px;border-radius:20px;margin-bottom:18px;
+  }
+  .desc-short{color:var(--text-sub);font-size:14px;margin-bottom:22px;}
+
+  .option-group{margin-bottom:20px;}
+  .option-label{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;}
+  .option-label .selected-val{font-weight:400;color:var(--text-sub);}
+  .swatches{display:flex;gap:10px;}
+  .swatch{
+    width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;
+    box-shadow:0 0 0 1px var(--border) inset;position:relative;
+  }
+  .swatch.active{border-color:var(--accent);}
+  .size-options{display:flex;gap:8px;}
+  .size-opt{
+    min-width:46px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;
+    background:var(--card);font-size:13px;font-weight:600;text-align:center;
+  }
+  .size-opt.active{border-color:var(--accent);background:#eff4ff;color:var(--accent-dark);}
+
+  .qty-row{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+  .stepper{display:flex;align-items:center;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+  .stepper button{width:36px;height:38px;border:none;background:#f4f5f8;font-size:16px;}
+  .stepper input{width:44px;text-align:center;border:none;font-size:14px;-moz-appearance:textfield;}
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+
+  .cta-row{display:flex;gap:10px;margin-bottom:20px;}
+  .btn{
+    border:none;border-radius:8px;font-weight:700;font-size:14px;padding:13px 18px;
+    display:flex;align-items:center;justify-content:center;gap:6px;transition:opacity .15s, transform .05s;flex:1;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary:hover{background:var(--accent-dark);}
+  .btn-outline{background:#fff;color:var(--text);border:1px solid var(--border);}
+  .btn-outline:hover{background:#f3f3f5;}
+  .btn-dark{background:#111827;color:#fff;}
+  .btn-dark:hover{opacity:.9;}
+  .btn-danger-text{background:none;color:var(--danger);border:none;font-weight:600;font-size:13px;padding:4px;flex:none;}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+
+  .meta-list{font-size:12.5px;color:var(--text-sub);border-top:1px solid var(--border);padding-top:16px;display:flex;flex-direction:column;gap:6px;}
+
+  /* -------- Tabs -------- */
+  .tabs{margin-top:56px;}
+  .tab-heads{display:flex;gap:24px;border-bottom:1px solid var(--border);}
+  .tab-head{padding:12px 2px;font-size:14px;font-weight:700;color:var(--text-sub);border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;}
+  .tab-head.active{color:var(--text);border-color:var(--accent);}
+  .tab-panel{display:none;padding:22px 0;font-size:14px;color:var(--text-sub);}
+  .tab-panel.active{display:block;}
+  .review-item{border-bottom:1px solid var(--border);padding:14px 0;}
+  .review-item:last-child{border-bottom:none;}
+  .review-head{display:flex;justify-content:space-between;font-size:13px;color:var(--text);font-weight:700;margin-bottom:4px;}
+
+  /* -------- Overlay / Drawer common -------- */
+  .scrim{position:fixed;inset:0;background:rgba(15,15,20,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;}
+  .scrim.open{opacity:1;pointer-events:auto;}
+
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;background:var(--card);
+    z-index:31;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+  .drawer-head h2{font-size:16px;margin:0;}
+  .drawer-close{border:none;background:none;font-size:20px;color:var(--text-sub);}
+  .drawer-body{flex:1;overflow-y:auto;padding:16px 20px;}
+  .drawer-foot{padding:16px 20px;border-top:1px solid var(--border);}
+
+  .cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);}
+  .cart-item:last-child{border-bottom:none;}
+  .cart-thumb{width:60px;height:60px;border-radius:8px;background:linear-gradient(135deg,#eef1ff,#e6f7f0);flex:none;display:flex;align-items:center;justify-content:center;font-size:10px;color:#a3a8c9;font-weight:700;}
+  .cart-item-info{flex:1;min-width:0;}
+  .cart-item-name{font-size:13.5px;font-weight:700;margin-bottom:2px;}
+  .cart-item-opt{font-size:12px;color:var(--text-sub);margin-bottom:8px;}
+  .cart-item-row{display:flex;align-items:center;justify-content:space-between;}
+  .cart-item-price{font-size:13px;font-weight:700;}
+  .empty-state{text-align:center;color:var(--text-sub);font-size:13.5px;padding:60px 10px;}
+
+  .summary-row{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:8px;color:var(--text-sub);}
+  .summary-row.total{color:var(--text);font-weight:800;font-size:16px;border-top:1px solid var(--border);padding-top:10px;margin-top:10px;}
+
+  /* -------- Checkout -------- */
+  .checkout-panel{max-width:600px;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .form-grid .full{grid-column:1/-1;}
+  .field label{font-size:12.5px;font-weight:700;display:block;margin-bottom:5px;}
+  .field input,.field select{
+    width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:8px;font-size:13.5px;font-family:inherit;
+  }
+  .field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent);}
+  .field{margin-bottom:14px;}
+  .section-title{font-size:14px;font-weight:800;margin:22px 0 12px;}
+  .pay-options{display:flex;flex-direction:column;gap:8px;}
+  .pay-opt{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:8px;padding:11px 12px;font-size:13.5px;cursor:pointer;}
+  .pay-opt input{margin:0;}
+  .test-note{
+    background:#fffbeb;border:1px solid #fde68a;color:var(--warn);font-size:12px;border-radius:8px;padding:10px 12px;margin-top:14px;
+  }
+  .form-error{color:var(--danger);font-size:12px;margin-top:-8px;margin-bottom:12px;display:none;}
+
+  /* -------- Complete screen -------- */
+  .complete-wrap{max-width:520px;margin:0 auto;text-align:center;padding-top:24px;}
+  .complete-icon{
+    width:64px;height:64px;border-radius:50%;background:#ecfdf3;color:var(--success);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:30px;
+  }
+  .order-id-box{
+    background:#f4f5f8;border-radius:8px;padding:14px;margin:20px 0;font-size:13px;text-align:left;
+  }
+  .order-id-box code{font-weight:700;}
+  .sync-status{font-size:12.5px;border-radius:8px;padding:10px 12px;margin-top:14px;text-align:left;}
+  .sync-status.ok{background:#ecfdf3;color:var(--success);border:1px solid #b8ecca;}
+  .sync-status.warn{background:#fffbeb;color:var(--warn);border:1px solid #fde68a;}
+  .sync-status.err{background:#fef2f2;color:var(--danger);border:1px solid #fecaca;}
+
+  /* -------- Settings modal -------- */
+  .modal{
+    position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.96);width:480px;max-width:92vw;
+    background:var(--card);border-radius:12px;z-index:32;box-shadow:0 20px 60px rgba(0,0,0,.25);
+    opacity:0;pointer-events:none;transition:opacity .15s, transform .15s;max-height:86vh;display:flex;flex-direction:column;
+  }
+  .modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1);}
+  .modal-head{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+  .modal-body{padding:18px 20px;overflow-y:auto;}
+  .modal-foot{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;}
+  .hint{font-size:12px;color:var(--text-sub);margin-top:6px;}
+
+  .log-item{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;}
+  .log-item-head{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px;}
+  .log-item pre{white-space:pre-wrap;word-break:break-all;background:#f9f9fb;padding:8px;border-radius:6px;font-size:11px;margin:8px 0 0;max-height:140px;overflow:auto;}
+  .tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px;}
+  .tag.sent{background:#ecfdf3;color:var(--success);}
+  .tag.local{background:#eef1ff;color:var(--accent-dark);}
+  .tag.fail{background:#fef2f2;color:var(--danger);}
+
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#111827;color:#fff;padding:11px 18px;border-radius:8px;font-size:13px;
+    opacity:0;transition:opacity .2s, transform .2s;z-index:50;pointer-events:none;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="test-banner">これはテスト用ダミーECサイトです。実際の決済・出荷は発生しません。</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo"><span class="dot"></span>SAMPLE STORE</div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btnSettings" title="Webhook設定">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 005 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09A1.65 1.65 0 0015 4.6a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9c.14.36.22.75.22 1.15V10.85c0 .4-.08.79-.22 1.15z"/></svg>
+      </button>
+      <button class="icon-btn" id="btnCart" title="カート">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+        <span class="badge" id="cartBadge" style="display:none;">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="breadcrumb">TOP &gt; メンズ &gt; トップス &gt; ベーシック クルーネック Tシャツ</div>
+
+  <!-- ============ PRODUCT VIEW ============ -->
+  <section class="product" id="productView">
+    <div class="gallery">
+      <div class="gallery-main" id="galleryMain">
+        <div class="sample-badge">SAMPLE</div>
+        <div class="gallery-img-wrap" id="galleryImgWrap"></div>
+      </div>
+      <div class="gallery-thumbs">
+        <button type="button" class="thumb active" data-i="1"><span class="thumb-icon" id="thumbIcon1"></span><span class="thumb-label">正面</span></button>
+        <button type="button" class="thumb" data-i="2"><span class="thumb-icon" id="thumbIcon2"></span><span class="thumb-label">背面</span></button>
+        <button type="button" class="thumb" data-i="3"><span class="thumb-icon" id="thumbIcon3"></span><span class="thumb-label">生地</span></button>
+        <button type="button" class="thumb" data-i="4"><span class="thumb-icon" id="thumbIcon4"></span><span class="thumb-label">平置き</span></button>
+      </div>
+    </div>
+
+    <div class="info">
+      <h1 class="product-title">ベーシック クルーネック Tシャツ</h1>
+      <div class="rating"><span class="stars">★★★★☆</span> 4.3（128件のレビュー） ・ SKU: <span id="skuLabel">BASIC-TEE-WHT-M</span></div>
+
+      <div class="price-row">
+        <div class="price">¥3,980</div>
+        <div class="price-note">税込 ・ 送料別</div>
+      </div>
+
+      <div class="stock-badge">● 在庫あり（テストデータ）</div>
+
+      <p class="desc-short">
+        肌ざわりの良いオーガニックコットン100%を使用したベーシックなクルーネックTシャツです。
+        （本ページはダミー商品データです。実在の商品ではありません）
+      </p>
+
+      <div class="option-group">
+        <div class="option-label">カラー <span class="selected-val" id="colorLabel">ホワイト</span></div>
+        <div class="swatches">
+          <div class="swatch active" data-color="ホワイト" style="background:#f5f5f5;"></div>
+          <div class="swatch" data-color="ブラック" style="background:#1f1f1f;"></div>
+          <div class="swatch" data-color="ネイビー" style="background:#243a5e;"></div>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <div class="option-label">サイズ <span class="selected-val" id="sizeLabel">M</span></div>
+        <div class="size-options">
+          <div class="size-opt" data-size="S">S</div>
+          <div class="size-opt active" data-size="M">M</div>
+          <div class="size-opt" data-size="L">L</div>
+          <div class="size-opt" data-size="XL">XL</div>
+        </div>
+      </div>
+
+      <div class="qty-row">
+        <div class="option-label" style="margin-bottom:0;">数量</div>
+        <div class="stepper">
+          <button id="qtyMinus" type="button">−</button>
+          <input type="number" id="qtyInput" value="1" min="1" max="99">
+          <button id="qtyPlus" type="button">＋</button>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn-outline" id="btnAddCart">カートに入れる</button>
+        <button class="btn btn-primary" id="btnBuyNow">今すぐ購入</button>
+      </div>
+
+      <div class="meta-list">
+        <div>🚚 通常3〜5営業日で発送（テスト表示）</div>
+        <div>↩️ 到着後14日以内であれば返品可（テスト表示）</div>
+        <div>🔒 このページの購入フローはテスト用であり、実際の決済は行われません</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tabs">
+    <div class="tab-heads">
+      <button class="tab-head active" data-tab="detail">商品詳細</button>
+      <button class="tab-head" data-tab="review">レビュー(128)</button>
+      <button class="tab-head" data-tab="shipping">配送・返品について</button>
+    </div>
+    <div class="tab-panel active" id="tab-detail">
+      素材：綿100%（オーガニックコットン）<br>
+      生産国：ダミー表示<br>
+      お手入れ：洗濯機可（ネット使用推奨）<br><br>
+      ※これはダミー商品説明です。実在のブランド・商品とは関係ありません。
+    </div>
+    <div class="tab-panel" id="tab-review">
+      <div class="review-item">
+        <div class="review-head"><span>テストユーザーA</span><span class="stars">★★★★★</span></div>
+        サイズ感がちょうど良く、生地も柔らかいです。（ダミーレビュー）
+      </div>
+      <div class="review-item">
+        <div class="review-head"><span>テストユーザーB</span><span class="stars">★★★★☆</span></div>
+        色違いでリピートしています。（ダミーレビュー）
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-shipping">
+      全国一律送料550円（税込）。10,000円以上のご購入で送料無料（テスト表示）。<br>
+      到着後14日以内、未使用・未開封に限り返品・交換を承ります（テスト表示）。
+    </div>
+  </section>
+</main>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h2>ショッピングカート</h2><button class="drawer-close" data-close-drawer>×</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- ============ CHECKOUT DRAWER ============ -->
+<aside class="drawer" id="checkoutDrawer" style="width:480px;">
+  <div class="drawer-head"><h2>ご注文手続き（テスト）</h2><button class="drawer-close" data-close-drawer>×</button></div>
+  <div class="drawer-body">
+    <form id="checkoutForm" class="checkout-panel">
+      <div class="section-title">お届け先情報</div>
+      <div class="form-grid">
+        <div class="field full"><label>お名前 *</label><input type="text" name="name" required placeholder="山田 太郎"></div>
+        <div class="field full"><label>メールアドレス *</label><input type="email" name="email" required placeholder="test@example.com"></div>
+        <div class="field"><label>郵便番号 *</label><input type="text" name="zip" required placeholder="150-0001"></div>
+        <div class="field"><label>電話番号 *</label><input type="tel" name="phone" required placeholder="090-0000-0000"></div>
+        <div class="field full"><label>住所 *</label><input type="text" name="address" required placeholder="東京都渋谷区渋谷 1-2-3"></div>
+      </div>
+
+      <div class="section-title">お支払い方法（テスト表示のみ）</div>
+      <div class="pay-options">
+        <label class="pay-opt"><input type="radio" name="payment" value="credit_card_test" checked> クレジットカード（テスト・実際の請求は発生しません）</label>
+        <label class="pay-opt"><input type="radio" name="payment" value="cod_test"> 代金引換（テスト）</label>
+        <label class="pay-opt"><input type="radio" name="payment" value="bank_transfer_test"> 銀行振込（テスト）</label>
+      </div>
+
+      <div class="form-error" id="formError">必須項目が未入力です。ご確認ください。</div>
+      <div class="test-note">⚠ これはテスト用フォームです。決済処理は行われません。入力内容は注文データとしてWebhook経由の送信（設定時）およびブラウザのローカル保存にのみ使用されます。</div>
+    </form>
+  </div>
+  <div class="drawer-foot">
+    <div class="summary-row total" id="checkoutTotalRow"></div>
+    <button class="btn btn-dark" style="width:100%;margin-top:12px;" id="btnPlaceOrder" type="submit" form="checkoutForm">注文を確定する（テスト）</button>
+  </div>
+</aside>
+
+<!-- ============ ORDER COMPLETE ============ -->
+<aside class="drawer" id="completeDrawer" style="width:480px;">
+  <div class="drawer-head"><h2>注文完了</h2><button class="drawer-close" data-close-drawer>×</button></div>
+  <div class="drawer-body">
+    <div class="complete-wrap">
+      <div class="complete-icon">✓</div>
+      <h3 style="margin:0 0 6px;">ご注文ありがとうございます</h3>
+      <p style="color:var(--text-sub);font-size:13.5px;">これはテスト注文です。実際の商品は発送されません。</p>
+      <div class="order-id-box" id="orderSummaryBox"></div>
+      <div class="sync-status" id="syncStatusBox"></div>
+      <button class="btn btn-outline" style="width:100%;margin-top:18px;" data-close-drawer>閉じる</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div class="modal" id="settingsModal">
+  <div class="modal-head"><h2 style="margin:0;font-size:16px;">連携・設定</h2><button class="drawer-close" data-close-modal>×</button></div>
+  <div class="modal-body">
+    <div class="field">
+      <label>Webhook URL（例：Google Apps Script のWebアプリURL）</label>
+      <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/xxxxx/exec">
+      <div class="hint">注文完了時に、この URL へ注文データを JSON で POST 送信します。空欄の場合はローカル保存のみ行われます。</div>
+    </div>
+    <div style="display:flex;gap:8px;margin:14px 0 22px;">
+      <button class="btn btn-outline" id="btnSaveWebhook" type="button">保存</button>
+      <button class="btn btn-outline" id="btnTestWebhook" type="button">テスト送信</button>
+      <button class="btn btn-danger-text" id="btnClearWebhook" type="button">クリア</button>
+    </div>
+    <div class="hint" style="margin-bottom:18px;">
+      ブラウザの制約（CORS）上、送信結果（成功/失敗）は正確には判定できません。実際に届いたかどうかはスプレッドシート側でご確認ください。GAS側の doPost サンプルは同梱の <code>gas/OrderWebhook.gs</code> を参照してください。
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <div class="section-title" style="margin:0;">送信ログ（ローカル保存・直近20件）</div>
+      <button class="btn btn-danger-text" id="btnClearLog" type="button">ログをクリア</button>
+    </div>
+    <div id="logList"></div>
+  </div>
+  <div class="modal-foot">
+    <button class="btn btn-outline" data-close-modal>閉じる</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- Product data ----------
+  var PRODUCT = { name: "ベーシック クルーネック Tシャツ", sku: "BASIC-TEE", price: 3980 };
+  var COLOR_CODES = { "ホワイト": "WHT", "ブラック": "BLK", "ネイビー": "NVY" };
+  function variantSku(color, size){ return PRODUCT.sku + "-" + (COLOR_CODES[color] || color) + "-" + size; }
+  var SHIPPING_FEE = 550;
+  var FREE_SHIPPING_THRESHOLD = 10000;
+
+  var state = {
+    color: "ホワイト",
+    size: "M",
+    qty: 1,
+    cart: [],
+  };
+
+  // ---------- Storage helpers ----------
+  var LS_CART = "ecmock_cart_v1";
+  var LS_WEBHOOK = "ecmock_webhook_url_v1";
+  var LS_LOG = "ecmock_send_log_v1";
+
+  function loadCart(){
+    try{ state.cart = JSON.parse(localStorage.getItem(LS_CART)) || []; }catch(e){ state.cart = []; }
+  }
+  function saveCart(){ localStorage.setItem(LS_CART, JSON.stringify(state.cart)); }
+
+  function getWebhookUrl(){ return localStorage.getItem(LS_WEBHOOK) || ""; }
+  function setWebhookUrl(v){ localStorage.setItem(LS_WEBHOOK, v || ""); }
+
+  function getLog(){ try{ return JSON.parse(localStorage.getItem(LS_LOG)) || []; }catch(e){ return []; } }
+  function pushLog(entry){
+    var log = getLog();
+    log.unshift(entry);
+    if (log.length > 20) log = log.slice(0, 20);
+    localStorage.setItem(LS_LOG, JSON.stringify(log));
+  }
+
+  // ---------- Utils ----------
+  function yen(n){ return "¥" + n.toLocaleString("ja-JP"); }
+  function genOrderId(){
+    var d = new Date();
+    var pad = function(n){ return String(n).padStart(2,"0"); };
+    var stamp = d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+    return "TEST-" + stamp + "-" + Math.floor(Math.random()*900+100);
+  }
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  // ---------- Option selectors ----------
+  function updateSkuLabel(){
+    document.getElementById("skuLabel").textContent = variantSku(state.color, state.size);
+  }
+  document.querySelectorAll(".swatch").forEach(function(el){
+    el.addEventListener("click", function(){
+      document.querySelectorAll(".swatch").forEach(function(s){ s.classList.remove("active"); });
+      el.classList.add("active");
+      state.color = el.dataset.color;
+      document.getElementById("colorLabel").textContent = state.color;
+      updateSkuLabel();
+    });
+  });
+  document.querySelectorAll(".size-opt").forEach(function(el){
+    el.addEventListener("click", function(){
+      document.querySelectorAll(".size-opt").forEach(function(s){ s.classList.remove("active"); });
+      el.classList.add("active");
+      state.size = el.dataset.size;
+      document.getElementById("sizeLabel").textContent = state.size;
+      updateSkuLabel();
+    });
+  });
+  updateSkuLabel();
+  // ---------- Gallery placeholder illustrations (self-contained SVG, no external images) ----------
+  function shirtMarkup(variant){
+    var body = '<rect x="140" y="150" width="120" height="180" rx="14" fill="#e4e7ec" stroke="#c3c8d1" stroke-width="2"/>';
+    var sleeveL, sleeveR, extra;
+    if (variant === "flat"){
+      sleeveL = '<polygon points="140,175 70,168 68,205 140,205" fill="#e4e7ec" stroke="#c3c8d1" stroke-width="2"/>';
+      sleeveR = '<polygon points="260,175 330,168 332,205 260,205" fill="#e4e7ec" stroke="#c3c8d1" stroke-width="2"/>';
+      extra = '<path d="M176 150 Q200 172 224 150" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+              '<path d="M160 300 Q200 310 240 300" stroke="rgba(0,0,0,.06)" stroke-width="3" fill="none"/>' +
+              '<path d="M160 320 Q200 330 240 320" stroke="rgba(0,0,0,.05)" stroke-width="3" fill="none"/>';
+    } else {
+      sleeveL = '<polygon points="140,150 90,130 74,195 140,210" fill="#e4e7ec" stroke="#c3c8d1" stroke-width="2"/>';
+      sleeveR = '<polygon points="260,150 310,130 326,195 260,210" fill="#e4e7ec" stroke="#c3c8d1" stroke-width="2"/>';
+      if (variant === "back"){
+        extra = '<rect x="190" y="148" width="20" height="10" rx="2" fill="#ffffff" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>' +
+                '<line x1="150" y1="158" x2="176" y2="150" stroke="rgba(0,0,0,.15)" stroke-width="2"/>' +
+                '<line x1="250" y1="158" x2="224" y2="150" stroke="rgba(0,0,0,.15)" stroke-width="2"/>';
+      } else {
+        extra = '<path d="M176 150 Q200 172 224 150" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+                '<line x1="200" y1="165" x2="200" y2="320" stroke="rgba(0,0,0,.05)" stroke-width="3"/>';
+      }
+    }
+    return '<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">' + body + sleeveL + sleeveR + extra + '</svg>';
+  }
+  function fabricMarkup(){
+    return '<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><pattern id="weave" width="16" height="16" patternUnits="userSpaceOnUse">' +
+        '<rect width="16" height="16" fill="#eef0f3"/>' +
+        '<path d="M0,16 L16,0" stroke="rgba(0,0,0,.13)" stroke-width="2"/>' +
+        '<path d="M-4,4 L4,-4" stroke="rgba(0,0,0,.08)" stroke-width="1.5"/>' +
+        '<path d="M12,20 L20,12" stroke="rgba(0,0,0,.08)" stroke-width="1.5"/>' +
+      '</pattern></defs>' +
+      '<rect x="40" y="40" width="320" height="320" rx="10" fill="url(#weave)" stroke="#c3c8d1" stroke-width="2"/>' +
+      '</svg>';
+  }
+  var GALLERY_IMAGES = {
+    "1": shirtMarkup("front"),
+    "2": shirtMarkup("back"),
+    "3": fabricMarkup(),
+    "4": shirtMarkup("flat")
+  };
+  var THUMB_ICON = '<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"><rect x="140" y="150" width="120" height="180" rx="14" fill="none" stroke="currentColor" stroke-width="14"/><polygon points="140,150 90,130 74,195 140,210" fill="none" stroke="currentColor" stroke-width="14"/><polygon points="260,150 310,130 326,195 260,210" fill="none" stroke="currentColor" stroke-width="14"/></svg>';
+
+  function renderGalleryImage(i){
+    document.getElementById("galleryImgWrap").innerHTML = GALLERY_IMAGES[String(i)];
+  }
+  [1,2,3,4].forEach(function(i){
+    document.getElementById("thumbIcon" + i).innerHTML = THUMB_ICON;
+  });
+  renderGalleryImage(1);
+
+  document.querySelectorAll(".thumb").forEach(function(el){
+    el.addEventListener("click", function(){
+      document.querySelectorAll(".thumb").forEach(function(s){ s.classList.remove("active"); });
+      el.classList.add("active");
+      renderGalleryImage(el.dataset.i);
+    });
+  });
+
+  var qtyInput = document.getElementById("qtyInput");
+  document.getElementById("qtyMinus").addEventListener("click", function(){
+    qtyInput.value = Math.max(1, (parseInt(qtyInput.value,10)||1) - 1);
+  });
+  document.getElementById("qtyPlus").addEventListener("click", function(){
+    qtyInput.value = Math.min(99, (parseInt(qtyInput.value,10)||1) + 1);
+  });
+
+  // ---------- Tabs ----------
+  document.querySelectorAll(".tab-head").forEach(function(el){
+    el.addEventListener("click", function(){
+      document.querySelectorAll(".tab-head").forEach(function(s){ s.classList.remove("active"); });
+      document.querySelectorAll(".tab-panel").forEach(function(s){ s.classList.remove("active"); });
+      el.classList.add("active");
+      document.getElementById("tab-" + el.dataset.tab).classList.add("active");
+    });
+  });
+
+  // ---------- Cart logic ----------
+  function addToCart(){
+    var qty = Math.max(1, parseInt(qtyInput.value,10) || 1);
+    var key = variantSku(state.color, state.size);
+    var line = state.cart.find(function(l){ return l.key === key; });
+    if (line){
+      line.qty += qty;
+    } else {
+      state.cart.push({ key: key, sku: key, name: PRODUCT.name, color: state.color, size: state.size, price: PRODUCT.price, qty: qty });
+    }
+    saveCart();
+    renderCartBadge();
+    toast("カートに追加しました");
+  }
+
+  function removeLine(key){
+    state.cart = state.cart.filter(function(l){ return l.key !== key; });
+    saveCart(); renderCartBadge(); renderCart();
+  }
+  function changeLineQty(key, delta){
+    var line = state.cart.find(function(l){ return l.key === key; });
+    if (!line) return;
+    line.qty = Math.max(1, line.qty + delta);
+    saveCart(); renderCartBadge(); renderCart();
+  }
+
+  function cartTotals(){
+    var subtotal = state.cart.reduce(function(sum,l){ return sum + l.price*l.qty; }, 0);
+    var shipping = subtotal === 0 ? 0 : (subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE);
+    return { subtotal: subtotal, shipping: shipping, total: subtotal + shipping };
+  }
+
+  function renderCartBadge(){
+    var count = state.cart.reduce(function(s,l){ return s + l.qty; }, 0);
+    var badge = document.getElementById("cartBadge");
+    if (count > 0){ badge.style.display = "flex"; badge.textContent = count; }
+    else { badge.style.display = "none"; }
+  }
+
+  function renderCart(){
+    var body = document.getElementById("cartBody");
+    var foot = document.getElementById("cartFoot");
+    if (state.cart.length === 0){
+      body.innerHTML = '<div class="empty-state">カートは空です</div>';
+      foot.innerHTML = '<button class="btn btn-outline" style="width:100%;" data-close-drawer>買い物を続ける</button>';
+      return;
+    }
+    body.innerHTML = state.cart.map(function(l){
+      return '<div class="cart-item">' +
+        '<div class="cart-thumb">IMG</div>' +
+        '<div class="cart-item-info">' +
+          '<div class="cart-item-name">' + escapeHtml(l.name) + '</div>' +
+          '<div class="cart-item-opt">' + escapeHtml(l.color) + ' / ' + escapeHtml(l.size) + '</div>' +
+          '<div class="cart-item-row">' +
+            '<div class="stepper">' +
+              '<button type="button" data-qty-minus="' + l.key + '">−</button>' +
+              '<span style="padding:0 10px;font-size:13px;">' + l.qty + '</span>' +
+              '<button type="button" data-qty-plus="' + l.key + '">＋</button>' +
+            '</div>' +
+            '<div class="cart-item-price">' + yen(l.price*l.qty) + '</div>' +
+          '</div>' +
+          '<button class="btn-danger-text" type="button" data-remove="' + l.key + '" style="padding:6px 0 0;">削除</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    var t = cartTotals();
+    foot.innerHTML =
+      '<div class="summary-row"><span>小計</span><span>' + yen(t.subtotal) + '</span></div>' +
+      '<div class="summary-row"><span>送料</span><span>' + (t.shipping===0 ? "無料" : yen(t.shipping)) + '</span></div>' +
+      '<div class="summary-row total"><span>合計</span><span>' + yen(t.total) + '</span></div>' +
+      '<button class="btn btn-dark" style="width:100%;margin-top:12px;" id="btnGoCheckout">レジに進む</button>';
+
+    document.getElementById("btnGoCheckout").addEventListener("click", openCheckout);
+    body.querySelectorAll("[data-remove]").forEach(function(b){ b.addEventListener("click", function(){ removeLine(b.dataset.remove); }); });
+    body.querySelectorAll("[data-qty-minus]").forEach(function(b){ b.addEventListener("click", function(){ changeLineQty(b.dataset.qtyMinus, -1); }); });
+    body.querySelectorAll("[data-qty-plus]").forEach(function(b){ b.addEventListener("click", function(){ changeLineQty(b.dataset.qtyPlus, 1); }); });
+  }
+
+  // ---------- Drawer / Modal open-close ----------
+  var scrim = document.getElementById("scrim");
+  var drawers = ["cartDrawer","checkoutDrawer","completeDrawer"].map(function(id){ return document.getElementById(id); });
+
+  function openDrawer(id){
+    drawers.forEach(function(d){ d.classList.remove("open"); });
+    document.getElementById(id).classList.add("open");
+    scrim.classList.add("open");
+  }
+  function closeAllDrawers(){
+    drawers.forEach(function(d){ d.classList.remove("open"); });
+    scrim.classList.remove("open");
+  }
+  document.querySelectorAll("[data-close-drawer]").forEach(function(b){ b.addEventListener("click", closeAllDrawers); });
+  scrim.addEventListener("click", function(){ closeAllDrawers(); closeModal(); });
+
+  document.getElementById("btnCart").addEventListener("click", function(){ renderCart(); openDrawer("cartDrawer"); });
+  document.getElementById("btnAddCart").addEventListener("click", addToCart);
+  document.getElementById("btnBuyNow").addEventListener("click", function(){ addToCart(); openCheckout(); });
+
+  function openCheckout(){
+    var t = cartTotals();
+    if (state.cart.length === 0){ toast("カートが空です"); return; }
+    document.getElementById("checkoutTotalRow").innerHTML = "<span>お支払い合計</span><span>" + yen(t.total) + "</span>";
+    openDrawer("checkoutDrawer");
+  }
+
+  // ---------- Settings modal ----------
+  var settingsModal = document.getElementById("settingsModal");
+  function openModal(){
+    document.getElementById("webhookUrlInput").value = getWebhookUrl();
+    renderLog();
+    settingsModal.classList.add("open");
+    scrim.classList.add("open");
+  }
+  function closeModal(){ settingsModal.classList.remove("open"); if (!drawers.some(function(d){return d.classList.contains("open");})) scrim.classList.remove("open"); }
+  document.getElementById("btnSettings").addEventListener("click", openModal);
+  document.querySelectorAll("[data-close-modal]").forEach(function(b){ b.addEventListener("click", closeModal); });
+
+  document.getElementById("btnSaveWebhook").addEventListener("click", function(){
+    setWebhookUrl(document.getElementById("webhookUrlInput").value.trim());
+    toast("Webhook URLを保存しました");
+  });
+  document.getElementById("btnClearWebhook").addEventListener("click", function(){
+    setWebhookUrl("");
+    document.getElementById("webhookUrlInput").value = "";
+    toast("Webhook URLをクリアしました");
+  });
+  document.getElementById("btnTestWebhook").addEventListener("click", function(){
+    var url = document.getElementById("webhookUrlInput").value.trim();
+    if (!url){ toast("URLを入力してください"); return; }
+    setWebhookUrl(url);
+    var payload = { type: "ping", message: "SAMPLE STORE テストページからの疎通確認", sentAt: new Date().toISOString() };
+    sendWebhook(url, payload, "ping").then(function(result){
+      renderLog();
+      toast(result.ok ? "送信しました（結果はスプレッドシート側でご確認ください）" : "送信できませんでした");
+    });
+  });
+  document.getElementById("btnClearLog").addEventListener("click", function(){
+    localStorage.removeItem(LS_LOG);
+    renderLog();
+  });
+
+  function renderLog(){
+    var log = getLog();
+    var el = document.getElementById("logList");
+    if (log.length === 0){ el.innerHTML = '<div class="hint">まだ送信履歴はありません</div>'; return; }
+    el.innerHTML = log.map(function(entry, i){
+      var tagClass = entry.status === "sent" ? "sent" : (entry.status === "local_only" ? "local" : "fail");
+      var tagLabel = entry.status === "sent" ? "送信試行済み" : (entry.status === "local_only" ? "ローカル保存のみ" : "送信失敗");
+      return '<div class="log-item">' +
+        '<div class="log-item-head"><span>' + escapeHtml(entry.time) + ' ・ ' + escapeHtml(entry.kind) + '</span><span class="tag ' + tagClass + '">' + tagLabel + '</span></div>' +
+        '<div style="color:var(--text-sub);">' + (entry.url ? escapeHtml(entry.url) : '(URL未設定)') + '</div>' +
+        '<pre>' + escapeHtml(JSON.stringify(entry.payload, null, 2)) + '</pre>' +
+      '</div>';
+    }).join("");
+  }
+
+  // ---------- Webhook sender ----------
+  // Sends as text/plain to stay within the CORS "simple request" safelist so a GAS
+  // Web App (which sets no CORS headers) doesn't trigger a blocked preflight.
+  // mode:'no-cors' means the response is opaque, so success can't be confirmed here.
+  function sendWebhook(url, payload, kind){
+    var logEntry = { time: new Date().toLocaleString("ja-JP"), kind: kind, url: url, payload: payload };
+    if (!url){
+      logEntry.status = "local_only";
+      pushLog(logEntry);
+      return Promise.resolve({ ok: true, sent: false });
+    }
+    return fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function(){
+      logEntry.status = "sent";
+      pushLog(logEntry);
+      return { ok: true, sent: true };
+    }).catch(function(err){
+      logEntry.status = "failed";
+      logEntry.error = String(err);
+      pushLog(logEntry);
+      return { ok: false, sent: false, error: err };
+    });
+  }
+
+  // ---------- Checkout submit ----------
+  var checkoutForm = document.getElementById("checkoutForm");
+  checkoutForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!checkoutForm.checkValidity()){
+      document.getElementById("formError").style.display = "block";
+      checkoutForm.reportValidity();
+      return;
+    }
+    document.getElementById("formError").style.display = "none";
+
+    var fd = new FormData(checkoutForm);
+    var t = cartTotals();
+    var order = {
+      orderId: genOrderId(),
+      orderDate: new Date().toISOString(),
+      source: "ec-mock-test-page",
+      customer: {
+        name: fd.get("name"),
+        email: fd.get("email"),
+        zip: fd.get("zip"),
+        phone: fd.get("phone"),
+        address: fd.get("address")
+      },
+      paymentMethod: fd.get("payment"),
+      items: state.cart.map(function(l){
+        return { sku: l.sku, name: l.name, color: l.color, size: l.size, unitPrice: l.price, qty: l.qty, lineTotal: l.price*l.qty };
+      }),
+      subtotal: t.subtotal,
+      shipping: t.shipping,
+      total: t.total
+    };
+
+    var url = getWebhookUrl();
+    sendWebhook(url, order, "order").then(function(result){
+      showComplete(order, result, url);
+      state.cart = [];
+      saveCart();
+      renderCartBadge();
+      checkoutForm.reset();
+    });
+  });
+
+  function showComplete(order, result, url){
+    var box = document.getElementById("orderSummaryBox");
+    var itemsHtml = order.items.map(function(it){
+      return escapeHtml(it.name) + '（' + escapeHtml(it.color) + '/' + escapeHtml(it.size) + '）× ' + it.qty + ' ・ ' + yen(it.lineTotal);
+    }).join("<br>");
+    box.innerHTML =
+      '注文番号：<code>' + escapeHtml(order.orderId) + '</code><br><br>' +
+      itemsHtml + '<br><br>' +
+      '合計：<strong>' + yen(order.total) + '</strong><br>' +
+      'お届け先：' + escapeHtml(order.customer.name) + ' 様（' + escapeHtml(order.customer.email) + '）';
+
+    var statusBox = document.getElementById("syncStatusBox");
+    if (!url){
+      statusBox.className = "sync-status warn";
+      statusBox.textContent = "Webhook URL未設定のため、注文データはこの端末内にのみ保存されました（歯車アイコンから設定できます）。";
+    } else if (result.sent){
+      statusBox.className = "sync-status ok";
+      statusBox.textContent = "Webhook URLへ送信しました。ブラウザのCORS制約上、受信側の成功可否はここでは確認できません。スプレッドシート側に反映されているかご確認ください。";
+    } else {
+      statusBox.className = "sync-status err";
+      statusBox.textContent = "Webhookへの送信でエラーが発生しました。URLが正しいか、設定画面でご確認ください。";
+    }
+    openDrawer("completeDrawer");
+  }
+
+  // ---------- Init ----------
+  loadCart();
+  renderCartBadge();
+})();
+</script>
+
+</body>
+</html>
